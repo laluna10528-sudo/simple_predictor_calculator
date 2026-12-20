@@ -24,8 +24,6 @@
   const I18N = {
     en: {
       locale: "en-US",
-      themeDark: "Switch to night mode",
-      themeLight: "Switch to day mode",
       reset: "Reset",
       defaultCurrency: "USD",
       currency: "Currency",
@@ -59,8 +57,6 @@
 
     de: {
       locale: "de-DE",
-      themeDark: "Nachtmodus einschalten",
-      themeLight: "Tagmodus einschalten",
       reset: "Zurücksetzen",
       defaultCurrency: "EUR",
       currency: "Währung",
@@ -94,8 +90,6 @@
 
     bg: {
       locale: "bg-BG",
-      themeDark: "Включи нощен режим",
-      themeLight: "Включи дневен режим",
       reset: "Нулиране",
       defaultCurrency: "EUR",
       currency: "Валута",
@@ -110,14 +104,14 @@
       revenue: "Общи приходи",
       orderValue: "Средна стойност на поръчка",
       chartTitle: "Месечна кула на фунията",
-      prospects: "Потенциални клиенти",
-      leads: "Лийдове",
+      prospects: "Контакти",
+      leads: "Потенциални клиенти",
       customers: "Клиенти",
       resultsTitle: "Нужни са ви",
-      note: "за {months} · {perMonth} потенциални клиенти / месец",
+      note: "за {months} · {perMonth} контакти / месец",
       monthWord: { one: "месец", other: "месеца" },
-      leadRate: "Процент отговор на лийдове",
-      prospectRate: "Процент отговор на потенциални клиенти",
+      leadRate: "Процент на отговорите от потенциални клиенти",
+      prospectRate: "Процент на отговорите от контакти",
       ratesAria: "Проценти на отговор",
       month: "Месец {n}",
       errDates: "Изберете начална и крайна дата.",
@@ -129,8 +123,6 @@
 
     el: {
       locale: "el-GR",
-      themeDark: "Ενεργοποίηση νυχτερινής λειτουργίας",
-      themeLight: "Ενεργοποίηση ημερήσιας λειτουργίας",
       reset: "Επαναφορά",
       defaultCurrency: "EUR",
       currency: "Νόμισμα",
@@ -164,8 +156,6 @@
 
     es: {
       locale: "es-ES",
-      themeDark: "Activar modo noche",
-      themeLight: "Activar modo día",
       reset: "Restablecer",
       defaultCurrency: "EUR",
       currency: "Moneda",
@@ -199,8 +189,6 @@
 
     fr: {
       locale: "fr-FR",
-      themeDark: "Activer le mode nuit",
-      themeLight: "Activer le mode jour",
       reset: "Réinitialiser",
       defaultCurrency: "EUR",
       currency: "Devise",
@@ -234,8 +222,6 @@
 
     pt: {
       locale: "pt-PT",
-      themeDark: "Ativar modo noturno",
-      themeLight: "Ativar modo diurno",
       reset: "Repor",
       defaultCurrency: "EUR",
       currency: "Moeda",
@@ -269,8 +255,6 @@
 
     ru: {
       locale: "ru-RU",
-      themeDark: "Включить ночной режим",
-      themeLight: "Включить дневной режим",
       reset: "Сбросить",
       defaultCurrency: "RUB",
       currency: "Валюта",
@@ -304,8 +288,6 @@
 
     uk: {
       locale: "uk-UA",
-      themeDark: "Увімкнути нічний режим",
-      themeLight: "Увімкнути денний режим",
       reset: "Скинути",
       defaultCurrency: "UAH",
       currency: "Валюта",
@@ -339,8 +321,6 @@
 
     zh: {
       locale: "zh-CN",
-      themeDark: "切换到夜间模式",
-      themeLight: "切换到日间模式",
       reset: "重置",
       defaultCurrency: "CNY",
       currency: "货币",
@@ -438,7 +418,6 @@
     if (select) select.value = lang;
     store(STORAGE_KEY, lang);
 
-    updateThemeButton();   // its label is translated too
     fillCurrencyOptions(); // currency names are shown in the page language
     applyCurrency(currency);
   }
@@ -500,48 +479,6 @@
   const currencySelect = document.getElementById("currencySelect");
   if (currencySelect) {
     currencySelect.addEventListener("change", () => applyCurrency(currencySelect.value));
-  }
-
-  /* ---------- Day / night theme ----------
-     Follows the computer's dark/light setting until the toggle is used;
-     after that the chosen theme is remembered. */
-
-  const THEME_KEY = "leadPredictor.theme";
-  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  let theme = "light";
-
-  function applyTheme(name) {
-    theme = name === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
-    updateThemeButton();
-  }
-
-  function updateThemeButton() {
-    const btn = document.getElementById("themeBtn");
-    if (!btn) return;
-    const label = theme === "dark" ? t("themeLight") : t("themeDark");
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    btn.setAttribute("aria-pressed", theme === "dark");
-    btn.querySelector(".theme-icon").textContent = theme === "dark" ? "☀" : "☾";
-  }
-
-  const savedTheme = load(THEME_KEY);
-  applyTheme(savedTheme || (darkQuery && darkQuery.matches ? "dark" : "light"));
-
-  // If the visitor never chose, keep following the computer's setting live.
-  if (darkQuery && darkQuery.addEventListener) {
-    darkQuery.addEventListener("change", (e) => {
-      if (!load(THEME_KEY)) applyTheme(e.matches ? "dark" : "light");
-    });
-  }
-
-  const themeBtn = document.getElementById("themeBtn");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      applyTheme(theme === "dark" ? "light" : "dark");
-      store(THEME_KEY, theme);
-    });
   }
 
   // First visit: language from the browser + its currency. Later: the saved choices.
@@ -618,7 +555,31 @@
         void brick.offsetWidth; // restart the animation
         brick.classList.add("pop");
       }
+      mascotReact("cheer");
     }
+  }
+
+  /* ---------- mascot: the office-worker figure ---------- */
+
+  const mascot = $("mascot");
+  let mascotReady = false;               // wait until he has walked in
+  setTimeout(() => { mascotReady = true; }, 2000);
+
+  // Play a one-off reaction ("cheer" = hop, "wave" = wave hello).
+  function mascotReact(kind) {
+    if (!mascot || !mascotReady) return;
+    mascot.classList.remove(kind);
+    void mascot.offsetWidth;             // restart the animation
+    mascot.classList.add(kind);
+    clearTimeout(mascot["_t" + kind]);
+    mascot["_t" + kind] = setTimeout(() => mascot.classList.remove(kind), 1500);
+  }
+
+  if (mascot) {
+    mascot.addEventListener("click", () => {
+      mascotReact("cheer");
+      mascotReact("wave");
+    });
   }
 
   function updateSliderLook(range, out) {
@@ -635,8 +596,8 @@
     const end = new Date(el.end.value);
     const revenue = parseFloat(el.revenue.value);
     const orderValue = parseFloat(el.orderValue.value);
-    const leadRate = parseFloat(el.leadRate.value) / 100;
-    const prospectRate = parseFloat(el.prospectRate.value) / 100;
+    const leadRate = parseFloat(el.leadRate.value);         // percent, e.g. 40
+    const prospectRate = parseFloat(el.prospectRate.value); // percent, e.g. 20
 
     if (isNaN(start) || isNaN(end)) return { error: t("errDates") };
     if (end <= start) return { error: t("errOrder") };
@@ -647,9 +608,15 @@
     if (months > MAX_MONTHS) return { error: t("errMax", { max: MAX_MONTHS }) };
 
     // An order value of 0 means "not filled in yet": show zeros, not an error.
+    // Formula 01: customers = revenue / average order value
     const customers = orderValue > 0 ? Math.ceil(revenue / orderValue) : 0;
-    const leads = Math.ceil(customers / leadRate);
-    const prospects = Math.ceil(leads / prospectRate);
+    // Formula 02: leads = customers * 100 / lead response rate (%)
+    const leads = Math.ceil((customers * 100) / leadRate);
+    // Formula 03: prospects = leads * 100 / prospect response rate (%)
+    const prospects = Math.ceil((leads * 100) / prospectRate);
+    // (Math.ceil: you can't win part of a customer, so always round up to whole people.
+    //  Multiplying by 100 first, as in the formulas, avoids decimal rounding errors
+    //  like 21 / 0.35 = 60.00000000000001 → 61.)
 
     const perMonth = [];
     for (let m = 1; m <= months; m++) {
@@ -767,8 +734,8 @@
     const d = row._d;
     el.tooltip.innerHTML =
       `<strong>${t("month", { n: d.month })}</strong>` +
-      `<span class="dot" style="background:var(--blue)"></span>${t("prospects")}: ${fmt.format(d.prospects)}<br>` +
-      `<span class="dot" style="background:var(--yellow)"></span>${t("leads")}: ${fmt.format(d.leads)}<br>` +
+      `<span class="dot" style="background:var(--sky)"></span>${t("prospects")}: ${fmt.format(d.prospects)}<br>` +
+      `<span class="dot" style="background:var(--beige)"></span>${t("leads")}: ${fmt.format(d.leads)}<br>` +
       `<span class="dot" style="background:var(--red)"></span>${t("customers")}: ${fmt.format(d.customers)}`;
     el.tooltip.hidden = false;
 

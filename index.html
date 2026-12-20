@@ -18,8 +18,9 @@
       <span class="logo-text"><b>Lead</b>Predictor</span>
     </div>
 
+    <p class="tagline" data-i18n="tagline">Build your sales funnel, one brick at a time.</p>
+
     <div class="header-right">
-      <p class="tagline" data-i18n="tagline">Build your sales funnel, one brick at a time.</p>
 
       <label class="lang">
         <span class="lang-label" data-i18n="language">Language</span>
@@ -44,11 +45,6 @@
           <option value="USD">$ USD</option>
         </select>
       </label>
-
-      <!-- day / night switch; js/script.js sets the icon and the label -->
-      <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch to night mode">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-      </button>
     </div>
   </header>
 
@@ -145,6 +141,208 @@
         <output id="prospectRateOut" for="prospectRate" class="range-out">20.00%</output>
       </div>
     </section>
+
+    <!-- ===== Mascot: plastic office-worker figure presenting a flip chart ===== -->
+    <div class="mascot" id="mascot" aria-hidden="true">
+      <svg class="mascot-svg" viewBox="0 0 250 272" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- cylinders: light on the left, shaded on the right -->
+          <linearGradient id="gSkin" x1="0" x2="1">
+            <stop offset="0" stop-color="#e9b98a"/><stop offset=".25" stop-color="#fbdcb6"/>
+            <stop offset=".6" stop-color="#f1c597"/><stop offset="1" stop-color="#c98f5e"/>
+          </linearGradient>
+          <linearGradient id="gSuit" x1="0" x2="1">
+            <stop offset="0" stop-color="#3a2317"/><stop offset=".3" stop-color="#6a4330"/>
+            <stop offset=".65" stop-color="#4b2d1e"/><stop offset="1" stop-color="#26150d"/>
+          </linearGradient>
+          <linearGradient id="gSuitV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5e3a28"/><stop offset="1" stop-color="#2f1b11"/>
+          </linearGradient>
+          <linearGradient id="gShirt" x1="0" x2="1">
+            <stop offset="0" stop-color="#e3f3fa"/><stop offset="1" stop-color="#8cc3dc"/>
+          </linearGradient>
+          <linearGradient id="gTie" x1="0" x2="1">
+            <stop offset="0" stop-color="#f0554e"/><stop offset=".5" stop-color="#d3221c"/><stop offset="1" stop-color="#8e120e"/>
+          </linearGradient>
+          <linearGradient id="gHair" x1="0" x2="1">
+            <stop offset="0" stop-color="#2a1810"/><stop offset=".3" stop-color="#4a2e20"/>
+            <stop offset=".7" stop-color="#22130b"/><stop offset="1" stop-color="#120a05"/>
+          </linearGradient>
+          <linearGradient id="gRed" x1="0" x2="1">
+            <stop offset="0" stop-color="#b5170f"/><stop offset=".3" stop-color="#ef4a43"/>
+            <stop offset=".7" stop-color="#d3221c"/><stop offset="1" stop-color="#8e120e"/>
+          </linearGradient>
+          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6a4330"/><stop offset=".35" stop-color="#4b2d1e"/><stop offset="1" stop-color="#2c190f"/>
+          </linearGradient>
+          <linearGradient id="gStud" x1="0" x2="1">
+            <stop offset="0" stop-color="#7a5038"/><stop offset=".4" stop-color="#5b3826"/><stop offset="1" stop-color="#2c190f"/>
+          </linearGradient>
+          <linearGradient id="gBoard" x1="0" x2="1">
+            <stop offset="0" stop-color="#3b3b3b"/><stop offset=".3" stop-color="#5a5a5a"/><stop offset="1" stop-color="#222"/>
+          </linearGradient>
+          <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe6d4"/>
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>
+          <filter id="shadowBlur"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+
+        <!-- base plate with studs -->
+        <g class="base">
+          <g fill="url(#gStud)">
+            <rect x="14"  y="250" width="12" height="6" rx="1"/><rect x="38"  y="250" width="12" height="6" rx="1"/>
+            <rect x="62"  y="250" width="12" height="6" rx="1"/><rect x="86"  y="250" width="12" height="6" rx="1"/>
+            <rect x="110" y="250" width="12" height="6" rx="1"/><rect x="134" y="250" width="12" height="6" rx="1"/>
+            <rect x="158" y="250" width="12" height="6" rx="1"/><rect x="182" y="250" width="12" height="6" rx="1"/>
+            <rect x="206" y="250" width="12" height="6" rx="1"/><rect x="230" y="250" width="12" height="6" rx="1"/>
+          </g>
+          <g fill="#8a5f45">
+            <ellipse cx="20" cy="250" rx="6" ry="1.6"/><ellipse cx="44" cy="250" rx="6" ry="1.6"/>
+            <ellipse cx="68" cy="250" rx="6" ry="1.6"/><ellipse cx="92" cy="250" rx="6" ry="1.6"/>
+            <ellipse cx="116" cy="250" rx="6" ry="1.6"/><ellipse cx="140" cy="250" rx="6" ry="1.6"/>
+            <ellipse cx="164" cy="250" rx="6" ry="1.6"/><ellipse cx="188" cy="250" rx="6" ry="1.6"/>
+            <ellipse cx="212" cy="250" rx="6" ry="1.6"/><ellipse cx="236" cy="250" rx="6" ry="1.6"/>
+          </g>
+          <rect x="4" y="255" width="242" height="14" rx="3" fill="url(#gPlate)"/>
+          <rect x="8" y="256.5" width="234" height="2" rx="1" fill="#fff" opacity=".28"/>
+        </g>
+
+        <!-- flip chart on an easel -->
+        <g class="flipchart">
+          <g stroke="#2a2a2a" stroke-width="5" stroke-linecap="round">
+            <line x1="26" y1="160" x2="16" y2="254"/>
+            <line x1="70" y1="160" x2="80" y2="254"/>
+            <line x1="48" y1="160" x2="48" y2="250" stroke="#444"/>
+          </g>
+          <rect x="10" y="58" width="76" height="110" rx="4" fill="url(#gBoard)"/>
+          <rect x="14" y="66" width="68" height="98" rx="2" fill="url(#gPaper)"/>
+          <rect x="14" y="66" width="68" height="4" fill="#000" opacity=".08"/>
+          <!-- mini funnel bars -->
+          <rect x="22" y="132" width="10" height="22" rx="1.5" fill="#9ccfe6"/>
+          <rect x="37" y="120" width="10" height="34" rx="1.5" fill="#d8c4a0"/>
+          <rect x="52" y="106" width="10" height="48" rx="1.5" fill="#d3221c"/>
+          <line x1="20" y1="155" x2="76" y2="155" stroke="#4b2d1e" stroke-width="1.5"/>
+          <!-- red marker arrow going up -->
+          <path class="chart-arrow" d="M22 116 Q40 108 50 96 T72 80 M64 79 L72 80 L70 88"
+                fill="none" stroke="#d3221c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- clip on top -->
+          <rect x="6" y="52" width="84" height="10" rx="3" fill="#1d1d1d"/>
+          <rect x="9" y="53.5" width="78" height="2" rx="1" fill="#fff" opacity=".25"/>
+        </g>
+
+        <!-- the figure -->
+        <g class="fig" id="mascotFig">
+          <ellipse cx="160" cy="254" rx="50" ry="5" fill="#000" opacity=".3" filter="url(#shadowBlur)"/>
+          <g class="fig-body">
+
+            <!-- legs -->
+            <g class="leg-l">
+              <rect x="117" y="192" width="41" height="62" rx="3" fill="url(#gSuit)"/>
+              <rect x="117" y="242" width="41" height="12" rx="3" fill="#1a0f09"/>
+              <rect x="121" y="243" width="20" height="2" rx="1" fill="#fff" opacity=".3"/>
+              <rect x="122" y="196" width="5" height="44" rx="2.5" fill="#fff" opacity=".18" filter="url(#soft)"/>
+            </g>
+            <g class="leg-r">
+              <rect x="162" y="192" width="41" height="62" rx="3" fill="url(#gSuit)"/>
+              <rect x="162" y="242" width="41" height="12" rx="3" fill="#1a0f09"/>
+              <rect x="166" y="243" width="20" height="2" rx="1" fill="#fff" opacity=".3"/>
+              <rect x="167" y="196" width="5" height="44" rx="2.5" fill="#fff" opacity=".18" filter="url(#soft)"/>
+            </g>
+            <!-- hips -->
+            <rect x="116" y="182" width="88" height="14" rx="2" fill="url(#gSuitV)"/>
+            <rect x="157" y="186" width="6" height="10" fill="#1c100a"/>
+            <rect x="120" y="183.5" width="80" height="1.6" rx=".8" fill="#fff" opacity=".22"/>
+
+            <!-- coffee mug (behind the hand that holds it) -->
+            <g class="mug">
+              <g class="steam" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round">
+                <path d="M226 162 q-4 -6 0 -11 q4 -5 0 -10"/>
+                <path d="M233 163 q-4 -6 0 -11 q4 -5 0 -10"/>
+                <path d="M240 162 q-4 -6 0 -11 q4 -5 0 -10"/>
+              </g>
+              <path d="M219 172 h-7 a6 6 0 0 0 0 14 h7" fill="none" stroke="#a5160f" stroke-width="4"/>
+              <rect x="218" y="166" width="28" height="28" rx="3" fill="url(#gRed)"/>
+              <ellipse cx="232" cy="166.5" rx="14" ry="2.4" fill="#3a1e12"/>
+              <rect x="223" y="170" width="3" height="20" rx="1.5" fill="#fff" opacity=".45" filter="url(#soft)"/>
+              <rect x="226" y="176" width="13" height="9" rx="1" fill="#fffaf0" opacity=".9"/>
+              <rect x="228.5" y="178.5" width="8" height="1.6" fill="#d3221c"/>
+              <rect x="228.5" y="181.5" width="5" height="1.6" fill="#4b2d1e"/>
+            </g>
+
+            <!-- arm holding the mug (viewer's right) -->
+            <g class="arm-mug">
+              <g transform="translate(190 116) rotate(-18)">
+                <rect x="-10" y="-4" width="20" height="54" rx="10" fill="url(#gSuit)"/>
+                <rect x="-10" y="40" width="20" height="10" rx="3" fill="url(#gShirt)"/>
+                <rect x="-6" y="-1" width="4" height="40" rx="2" fill="#fff" opacity=".2" filter="url(#soft)"/>
+                <rect x="-4.5" y="49" width="9" height="8" fill="url(#gSkin)"/>
+                <circle cx="0" cy="66" r="10" fill="url(#gSkin)"/>
+                <circle cx="0" cy="66" r="4.8" fill="#b07a4c"/>
+                <rect x="-2.5" y="70" width="5" height="7" fill="#b07a4c"/>
+                <circle cx="-4" cy="62" r="2.2" fill="#fff" opacity=".55" filter="url(#soft)"/>
+              </g>
+            </g>
+
+            <!-- torso: suit jacket, light-blue shirt, red tie -->
+            <g class="torso">
+              <path d="M128 112 L192 112 L204 184 L116 184 Z" fill="url(#gSuit)"/>
+              <path d="M146 112 L174 112 L160 152 Z" fill="url(#gShirt)"/>
+              <path d="M155.5 113 L164.5 113 L163 121 L157 121 Z" fill="url(#gTie)"/>
+              <path d="M157 121 L163 121 L167 146 L160 154 L153 146 Z" fill="url(#gTie)"/>
+              <path d="M158 123 L159.5 123 L157 144 L156 144 Z" fill="#fff" opacity=".35"/>
+              <!-- lapels -->
+              <path d="M146 112 L138 124 L148 129 L160 156" fill="none" stroke="#24140c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M174 112 L182 124 L172 129 L160 156" fill="none" stroke="#24140c" stroke-width="2" stroke-linejoin="round"/>
+              <!-- red pocket square -->
+              <path d="M180 138 L192 138 L190 141 L188 136 L185 140 L183 136 Z" fill="#d3221c"/>
+              <path d="M179 140 h14" stroke="#24140c" stroke-width="1.6"/>
+              <!-- buttons -->
+              <circle cx="160" cy="164" r="2.3" fill="#1a0f09"/>
+              <circle cx="160" cy="175" r="2.3" fill="#1a0f09"/>
+              <!-- plastic shine -->
+              <path d="M133 116 L140 116 L132 176 L125 176 Z" fill="#fff" opacity=".2" filter="url(#soft)"/>
+              <rect x="130" y="112.5" width="60" height="1.6" rx=".8" fill="#fff" opacity=".3"/>
+            </g>
+
+            <!-- head -->
+            <g class="head">
+              <rect x="147" y="102" width="26" height="12" rx="2" fill="#c9915f"/>
+              <rect x="134" y="56" width="52" height="50" rx="9" fill="url(#gSkin)"/>
+              <rect x="141" y="64" width="5" height="36" rx="2.5" fill="#fff" opacity=".55" filter="url(#soft)"/>
+              <!-- face -->
+              <g class="eyes" fill="#1a0f09">
+                <ellipse cx="151" cy="80" rx="3.4" ry="4.4"/>
+                <ellipse cx="169" cy="80" rx="3.4" ry="4.4"/>
+                <circle cx="152.2" cy="78.4" r="1.2" fill="#fff"/>
+                <circle cx="170.2" cy="78.4" r="1.2" fill="#fff"/>
+              </g>
+              <path d="M145 71 q6 -3 11 -1 M164 70 q5 -2 11 1" fill="none" stroke="#2a1810" stroke-width="2" stroke-linecap="round"/>
+              <path d="M150 92 q10 7 20 0" fill="none" stroke="#1a0f09" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- slick side-parted office hair -->
+              <path d="M131 82 C128 54 140 38 160 38 C182 38 192 52 189 82 L184 82 C184 68 182 62 178 60
+                       C166 66 148 64 140 58 C137 64 136 72 136 82 Z" fill="url(#gHair)"/>
+              <path d="M150 42 C162 40 176 44 182 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".35" filter="url(#soft)"/>
+              <path d="M147 44 C144 50 141 54 140 58" fill="none" stroke="#120a05" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- pointing / waving arm (viewer's left) -->
+            <g class="arm-point">
+              <g transform="translate(130 116) rotate(18)">
+                <rect x="-10" y="-4" width="20" height="54" rx="10" fill="url(#gSuit)"/>
+                <rect x="-10" y="40" width="20" height="10" rx="3" fill="url(#gShirt)"/>
+                <rect x="-6" y="-1" width="4" height="40" rx="2" fill="#fff" opacity=".22" filter="url(#soft)"/>
+                <rect x="-4.5" y="49" width="9" height="8" fill="url(#gSkin)"/>
+                <circle cx="0" cy="66" r="10" fill="url(#gSkin)"/>
+                <circle cx="0" cy="66" r="4.8" fill="#b07a4c"/>
+                <rect x="-2.5" y="70" width="5" height="7" fill="#b07a4c"/>
+                <circle cx="-4" cy="62" r="2.2" fill="#fff" opacity=".55" filter="url(#soft)"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
 
   </main>
 
