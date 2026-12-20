@@ -24,6 +24,8 @@
   const I18N = {
     en: {
       locale: "en-US",
+      themeDark: "Switch to night mode",
+      themeLight: "Switch to day mode",
       reset: "Reset",
       defaultCurrency: "USD",
       currency: "Currency",
@@ -57,6 +59,8 @@
 
     de: {
       locale: "de-DE",
+      themeDark: "Nachtmodus einschalten",
+      themeLight: "Tagmodus einschalten",
       reset: "Zurücksetzen",
       defaultCurrency: "EUR",
       currency: "Währung",
@@ -90,6 +94,8 @@
 
     bg: {
       locale: "bg-BG",
+      themeDark: "Включи нощен режим",
+      themeLight: "Включи дневен режим",
       reset: "Нулиране",
       defaultCurrency: "EUR",
       currency: "Валута",
@@ -123,6 +129,8 @@
 
     el: {
       locale: "el-GR",
+      themeDark: "Ενεργοποίηση νυχτερινής λειτουργίας",
+      themeLight: "Ενεργοποίηση ημερήσιας λειτουργίας",
       reset: "Επαναφορά",
       defaultCurrency: "EUR",
       currency: "Νόμισμα",
@@ -156,6 +164,8 @@
 
     es: {
       locale: "es-ES",
+      themeDark: "Activar modo noche",
+      themeLight: "Activar modo día",
       reset: "Restablecer",
       defaultCurrency: "EUR",
       currency: "Moneda",
@@ -189,6 +199,8 @@
 
     fr: {
       locale: "fr-FR",
+      themeDark: "Activer le mode nuit",
+      themeLight: "Activer le mode jour",
       reset: "Réinitialiser",
       defaultCurrency: "EUR",
       currency: "Devise",
@@ -222,6 +234,8 @@
 
     pt: {
       locale: "pt-PT",
+      themeDark: "Ativar modo noturno",
+      themeLight: "Ativar modo diurno",
       reset: "Repor",
       defaultCurrency: "EUR",
       currency: "Moeda",
@@ -255,6 +269,8 @@
 
     ru: {
       locale: "ru-RU",
+      themeDark: "Включить ночной режим",
+      themeLight: "Включить дневной режим",
       reset: "Сбросить",
       defaultCurrency: "RUB",
       currency: "Валюта",
@@ -288,6 +304,8 @@
 
     uk: {
       locale: "uk-UA",
+      themeDark: "Увімкнути нічний режим",
+      themeLight: "Увімкнути денний режим",
       reset: "Скинути",
       defaultCurrency: "UAH",
       currency: "Валюта",
@@ -321,6 +339,8 @@
 
     zh: {
       locale: "zh-CN",
+      themeDark: "切换到夜间模式",
+      themeLight: "切换到日间模式",
       reset: "重置",
       defaultCurrency: "CNY",
       currency: "货币",
@@ -418,6 +438,7 @@
     if (select) select.value = lang;
     store(STORAGE_KEY, lang);
 
+    updateThemeButton();   // its label is translated too
     fillCurrencyOptions(); // currency names are shown in the page language
     applyCurrency(currency);
   }
@@ -479,6 +500,48 @@
   const currencySelect = document.getElementById("currencySelect");
   if (currencySelect) {
     currencySelect.addEventListener("change", () => applyCurrency(currencySelect.value));
+  }
+
+  /* ---------- Day / night theme ----------
+     Follows the computer's dark/light setting until the toggle is used;
+     after that the chosen theme is remembered. */
+
+  const THEME_KEY = "leadPredictor.theme";
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  let theme = "light";
+
+  function applyTheme(name) {
+    theme = name === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    updateThemeButton();
+  }
+
+  function updateThemeButton() {
+    const btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    const label = theme === "dark" ? t("themeLight") : t("themeDark");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    btn.setAttribute("aria-pressed", theme === "dark");
+    btn.querySelector(".theme-icon").textContent = theme === "dark" ? "☀" : "☾";
+  }
+
+  const savedTheme = load(THEME_KEY);
+  applyTheme(savedTheme || (darkQuery && darkQuery.matches ? "dark" : "light"));
+
+  // If the visitor never chose, keep following the computer's setting live.
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", (e) => {
+      if (!load(THEME_KEY)) applyTheme(e.matches ? "dark" : "light");
+    });
+  }
+
+  const themeBtn = document.getElementById("themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      applyTheme(theme === "dark" ? "light" : "dark");
+      store(THEME_KEY, theme);
+    });
   }
 
   // First visit: language from the browser + its currency. Later: the saved choices.
