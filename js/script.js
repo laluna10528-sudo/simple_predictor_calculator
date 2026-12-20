@@ -1,5 +1,5 @@
 /* =========================================================
-   Lead Predictor — calculator logic
+   Lead Predictor — calculator logic + translations
    Shared script (loaded by every page)
 
    Funnel (worked backwards from the revenue goal):
@@ -12,6 +12,369 @@
 
 (function () {
   "use strict";
+
+  /* =======================================================
+     1. Translations
+     - Elements with data-i18n="key" get their text replaced.
+     - Elements with data-i18n-aria="key" get their aria-label replaced.
+     - {name} placeholders are filled in by t(key, { name: value }).
+     - "monthWord" holds plural forms, chosen with Intl.PluralRules.
+     ======================================================= */
+
+  const I18N = {
+    en: {
+      locale: "en-US",
+      pageTitle: "Lead Predictor — Brick Calculator",
+      language: "Language",
+      tagline: "Build your sales funnel, one brick at a time.",
+      inputsTitle: "Campaign Bricks",
+      inputsSub: "Tell us your goal and we'll stack the funnel.",
+      startDate: "Campaign Start",
+      endDate: "Campaign End",
+      revenue: "Total Revenue",
+      orderValue: "Avg. Order Value",
+      chartTitle: "Monthly Funnel Tower",
+      prospects: "Prospects",
+      leads: "Leads",
+      customers: "Customers",
+      resultsTitle: "You Need",
+      note: "over {months} · {perMonth} prospects / month",
+      monthWord: { one: "month", other: "months" },
+      leadRate: "Lead Response Rate",
+      prospectRate: "Prospect Response Rate",
+      ratesAria: "Response rates",
+      month: "Month #{n}",
+      errDates: "Pick a start and an end date.",
+      errOrder: "The campaign must end after it starts.",
+      errRevenue: "Total revenue must be 0 or more.",
+      errAov: "Average order value must be above 0.",
+      errMax: "Keep the campaign within {max} months.",
+    },
+
+    de: {
+      locale: "de-DE",
+      pageTitle: "Lead Predictor — Baustein-Rechner",
+      language: "Sprache",
+      tagline: "Bau deinen Verkaufstrichter – Stein für Stein.",
+      inputsTitle: "Kampagnen-Steine",
+      inputsSub: "Nenne dein Ziel – wir stapeln den Trichter.",
+      startDate: "Kampagnenstart",
+      endDate: "Kampagnenende",
+      revenue: "Gesamtumsatz",
+      orderValue: "Ø Bestellwert",
+      chartTitle: "Monatlicher Trichterturm",
+      prospects: "Interessenten",
+      leads: "Leads",
+      customers: "Kunden",
+      resultsTitle: "Du brauchst",
+      note: "in {months} · {perMonth} Interessenten / Monat",
+      monthWord: { one: "Monat", other: "Monaten" },
+      leadRate: "Lead-Antwortquote",
+      prospectRate: "Interessenten-Antwortquote",
+      ratesAria: "Antwortquoten",
+      month: "Monat {n}",
+      errDates: "Wähle ein Start- und ein Enddatum.",
+      errOrder: "Die Kampagne muss nach dem Start enden.",
+      errRevenue: "Der Gesamtumsatz muss 0 oder mehr betragen.",
+      errAov: "Der durchschnittliche Bestellwert muss über 0 liegen.",
+      errMax: "Die Kampagne darf höchstens {max} Monate dauern.",
+    },
+
+    bg: {
+      locale: "bg-BG",
+      pageTitle: "Lead Predictor — Калкулатор от тухлички",
+      language: "Език",
+      tagline: "Изградете фунията си за продажби – тухличка по тухличка.",
+      inputsTitle: "Тухлички на кампанията",
+      inputsSub: "Кажете ни целта си, а ние ще подредим фунията.",
+      startDate: "Начало на кампанията",
+      endDate: "Край на кампанията",
+      revenue: "Общи приходи",
+      orderValue: "Средна стойност на поръчка",
+      chartTitle: "Месечна кула на фунията",
+      prospects: "Потенциални клиенти",
+      leads: "Лийдове",
+      customers: "Клиенти",
+      resultsTitle: "Нужни са ви",
+      note: "за {months} · {perMonth} потенциални клиенти / месец",
+      monthWord: { one: "месец", other: "месеца" },
+      leadRate: "Процент отговор на лийдове",
+      prospectRate: "Процент отговор на потенциални клиенти",
+      ratesAria: "Проценти на отговор",
+      month: "Месец {n}",
+      errDates: "Изберете начална и крайна дата.",
+      errOrder: "Кампанията трябва да приключи след началото си.",
+      errRevenue: "Общите приходи трябва да са 0 или повече.",
+      errAov: "Средната стойност на поръчка трябва да е над 0.",
+      errMax: "Кампанията не може да е по-дълга от {max} месеца.",
+    },
+
+    el: {
+      locale: "el-GR",
+      pageTitle: "Lead Predictor — Υπολογιστής με τουβλάκια",
+      language: "Γλώσσα",
+      tagline: "Χτίστε το χωνί πωλήσεών σας, τουβλάκι-τουβλάκι.",
+      inputsTitle: "Τουβλάκια καμπάνιας",
+      inputsSub: "Πείτε μας τον στόχο σας και θα στήσουμε το χωνί.",
+      startDate: "Έναρξη καμπάνιας",
+      endDate: "Λήξη καμπάνιας",
+      revenue: "Συνολικά έσοδα",
+      orderValue: "Μέση αξία παραγγελίας",
+      chartTitle: "Μηνιαίος πύργος χωνιού",
+      prospects: "Υποψήφιοι",
+      leads: "Ενδιαφερόμενοι",
+      customers: "Πελάτες",
+      resultsTitle: "Χρειάζεστε",
+      note: "σε {months} · {perMonth} υποψήφιοι / μήνα",
+      monthWord: { one: "μήνα", other: "μήνες" },
+      leadRate: "Ποσοστό απόκρισης ενδιαφερομένων",
+      prospectRate: "Ποσοστό απόκρισης υποψηφίων",
+      ratesAria: "Ποσοστά απόκρισης",
+      month: "Μήνας {n}",
+      errDates: "Επιλέξτε ημερομηνία έναρξης και λήξης.",
+      errOrder: "Η καμπάνια πρέπει να λήγει μετά την έναρξή της.",
+      errRevenue: "Τα συνολικά έσοδα πρέπει να είναι 0 ή περισσότερα.",
+      errAov: "Η μέση αξία παραγγελίας πρέπει να είναι πάνω από 0.",
+      errMax: "Η καμπάνια δεν μπορεί να ξεπερνά τους {max} μήνες.",
+    },
+
+    es: {
+      locale: "es-ES",
+      pageTitle: "Lead Predictor — Calculadora de bloques",
+      language: "Idioma",
+      tagline: "Construye tu embudo de ventas, bloque a bloque.",
+      inputsTitle: "Bloques de la campaña",
+      inputsSub: "Cuéntanos tu objetivo y apilaremos el embudo.",
+      startDate: "Inicio de la campaña",
+      endDate: "Fin de la campaña",
+      revenue: "Ingresos totales",
+      orderValue: "Valor medio del pedido",
+      chartTitle: "Torre mensual del embudo",
+      prospects: "Prospectos",
+      leads: "Leads",
+      customers: "Clientes",
+      resultsTitle: "Necesitas",
+      note: "en {months} · {perMonth} prospectos / mes",
+      monthWord: { one: "mes", other: "meses" },
+      leadRate: "Tasa de respuesta de leads",
+      prospectRate: "Tasa de respuesta de prospectos",
+      ratesAria: "Tasas de respuesta",
+      month: "Mes {n}",
+      errDates: "Elige una fecha de inicio y una de fin.",
+      errOrder: "La campaña debe terminar después de empezar.",
+      errRevenue: "Los ingresos totales deben ser 0 o más.",
+      errAov: "El valor medio del pedido debe ser mayor que 0.",
+      errMax: "La campaña no puede durar más de {max} meses.",
+    },
+
+    fr: {
+      locale: "fr-FR",
+      pageTitle: "Lead Predictor — Calculateur en briques",
+      language: "Langue",
+      tagline: "Construisez votre entonnoir de vente, brique par brique.",
+      inputsTitle: "Briques de campagne",
+      inputsSub: "Indiquez votre objectif, nous empilerons l’entonnoir.",
+      startDate: "Début de campagne",
+      endDate: "Fin de campagne",
+      revenue: "Chiffre d’affaires total",
+      orderValue: "Panier moyen",
+      chartTitle: "Tour mensuelle de l’entonnoir",
+      prospects: "Prospects",
+      leads: "Leads",
+      customers: "Clients",
+      resultsTitle: "Il vous faut",
+      note: "sur {months} · {perMonth} prospects / mois",
+      monthWord: { one: "mois", other: "mois" },
+      leadRate: "Taux de réponse des leads",
+      prospectRate: "Taux de réponse des prospects",
+      ratesAria: "Taux de réponse",
+      month: "Mois {n}",
+      errDates: "Choisissez une date de début et de fin.",
+      errOrder: "La campagne doit se terminer après son début.",
+      errRevenue: "Le chiffre d’affaires total doit être de 0 ou plus.",
+      errAov: "Le panier moyen doit être supérieur à 0.",
+      errMax: "La campagne ne peut pas dépasser {max} mois.",
+    },
+
+    pt: {
+      locale: "pt-PT",
+      pageTitle: "Lead Predictor — Calculadora de peças",
+      language: "Idioma",
+      tagline: "Construa o seu funil de vendas, peça a peça.",
+      inputsTitle: "Peças da campanha",
+      inputsSub: "Diga-nos o seu objetivo e nós montamos o funil.",
+      startDate: "Início da campanha",
+      endDate: "Fim da campanha",
+      revenue: "Receita total",
+      orderValue: "Valor médio do pedido",
+      chartTitle: "Torre mensal do funil",
+      prospects: "Potenciais clientes",
+      leads: "Leads",
+      customers: "Clientes",
+      resultsTitle: "Precisa de",
+      note: "em {months} · {perMonth} potenciais clientes / mês",
+      monthWord: { one: "mês", other: "meses" },
+      leadRate: "Taxa de resposta de leads",
+      prospectRate: "Taxa de resposta de potenciais clientes",
+      ratesAria: "Taxas de resposta",
+      month: "Mês {n}",
+      errDates: "Escolha uma data de início e de fim.",
+      errOrder: "A campanha deve terminar depois de começar.",
+      errRevenue: "A receita total deve ser 0 ou mais.",
+      errAov: "O valor médio do pedido deve ser maior que 0.",
+      errMax: "A campanha não pode durar mais de {max} meses.",
+    },
+
+    ru: {
+      locale: "ru-RU",
+      pageTitle: "Lead Predictor — Калькулятор из кирпичиков",
+      language: "Язык",
+      tagline: "Постройте воронку продаж — кирпичик за кирпичиком.",
+      inputsTitle: "Кирпичики кампании",
+      inputsSub: "Укажите цель, а мы соберём воронку.",
+      startDate: "Начало кампании",
+      endDate: "Конец кампании",
+      revenue: "Общая выручка",
+      orderValue: "Средний чек",
+      chartTitle: "Ежемесячная башня воронки",
+      prospects: "Потенциальные клиенты",
+      leads: "Лиды",
+      customers: "Клиенты",
+      resultsTitle: "Вам нужно",
+      note: "за {months} · {perMonth} потенц. клиентов / мес.",
+      monthWord: { one: "месяц", few: "месяца", many: "месяцев", other: "месяца" },
+      leadRate: "Отклик лидов",
+      prospectRate: "Отклик потенциальных клиентов",
+      ratesAria: "Показатели отклика",
+      month: "Месяц {n}",
+      errDates: "Выберите дату начала и окончания.",
+      errOrder: "Кампания должна закончиться после начала.",
+      errRevenue: "Общая выручка должна быть 0 или больше.",
+      errAov: "Средний чек должен быть больше 0.",
+      errMax: "Кампания не может длиться дольше {max} мес.",
+    },
+
+    uk: {
+      locale: "uk-UA",
+      pageTitle: "Lead Predictor — Калькулятор із цеглинок",
+      language: "Мова",
+      tagline: "Побудуйте воронку продажів — цеглинка за цеглинкою.",
+      inputsTitle: "Цеглинки кампанії",
+      inputsSub: "Вкажіть мету, а ми складемо воронку.",
+      startDate: "Початок кампанії",
+      endDate: "Кінець кампанії",
+      revenue: "Загальний дохід",
+      orderValue: "Середній чек",
+      chartTitle: "Щомісячна вежа воронки",
+      prospects: "Потенційні клієнти",
+      leads: "Ліди",
+      customers: "Клієнти",
+      resultsTitle: "Вам потрібно",
+      note: "за {months} · {perMonth} потенц. клієнтів / міс.",
+      monthWord: { one: "місяць", few: "місяці", many: "місяців", other: "місяця" },
+      leadRate: "Відгук лідів",
+      prospectRate: "Відгук потенційних клієнтів",
+      ratesAria: "Показники відгуку",
+      month: "Місяць {n}",
+      errDates: "Оберіть дату початку та завершення.",
+      errOrder: "Кампанія має завершитися після початку.",
+      errRevenue: "Загальний дохід має бути 0 або більше.",
+      errAov: "Середній чек має бути більшим за 0.",
+      errMax: "Кампанія не може тривати довше {max} міс.",
+    },
+
+    zh: {
+      locale: "zh-CN",
+      pageTitle: "Lead Predictor — 积木计算器",
+      language: "语言",
+      tagline: "一块一块积木，搭建你的销售漏斗。",
+      inputsTitle: "活动积木",
+      inputsSub: "告诉我们你的目标，我们来搭建漏斗。",
+      startDate: "活动开始",
+      endDate: "活动结束",
+      revenue: "总收入",
+      orderValue: "平均订单金额",
+      chartTitle: "每月漏斗塔",
+      prospects: "潜在客户",
+      leads: "销售线索",
+      customers: "客户",
+      resultsTitle: "你需要",
+      note: "{months}内 · 每月 {perMonth} 位潜在客户",
+      monthWord: { other: "个月" },
+      leadRate: "线索响应率",
+      prospectRate: "潜在客户响应率",
+      ratesAria: "响应率",
+      month: "第 {n} 个月",
+      errDates: "请选择开始和结束日期。",
+      errOrder: "活动结束日期必须晚于开始日期。",
+      errRevenue: "总收入必须大于或等于 0。",
+      errAov: "平均订单金额必须大于 0。",
+      errMax: "活动时长不能超过 {max} 个月。",
+    },
+  };
+
+  const STORAGE_KEY = "leadPredictor.lang";
+  let lang = "en";
+  let fmt = new Intl.NumberFormat("en-US");
+  let pctFmt;
+  let refresh = function () {}; // re-draws the calculator; set below
+
+  function t(key, vars) {
+    const text = I18N[lang][key] !== undefined ? I18N[lang][key] : I18N.en[key];
+    if (!vars) return text;
+    return text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? vars[name] : m));
+  }
+
+  function monthWord(n) {
+    const forms = t("monthWord");
+    const rule = new Intl.PluralRules(I18N[lang].locale).select(n);
+    return forms[rule] || forms.other;
+  }
+
+  function applyLanguage(code) {
+    lang = I18N[code] ? code : "en";
+    const locale = I18N[lang].locale;
+    fmt = new Intl.NumberFormat(locale);
+    pctFmt = new Intl.NumberFormat(locale, {
+      style: "percent",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach((n) => {
+      n.textContent = t(n.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((n) => {
+      n.setAttribute("aria-label", t(n.dataset.i18nAria));
+    });
+
+    const select = document.getElementById("langSelect");
+    if (select) select.value = lang;
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage blocked */ }
+    refresh();
+  }
+
+  function initialLanguage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && I18N[saved]) return saved;
+    } catch (e) { /* storage blocked */ }
+    const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return I18N[browser] ? browser : "en";
+  }
+
+  const langSelect = document.getElementById("langSelect");
+  if (langSelect) {
+    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+  }
+  applyLanguage(initialLanguage());
+
+  /* =======================================================
+     2. Calculator
+     ======================================================= */
 
   const $ = (id) => document.getElementById(id);
 
@@ -27,20 +390,17 @@
     error: $("error"),
     rows: $("chartRows"),
     axis: $("chartAxis"),
-    chart: $("chart"),
     tooltip: $("tooltip"),
     outCustomers: $("outCustomers"),
     outLeads: $("outLeads"),
     outProspects: $("outProspects"),
-    outMonths: $("outMonths"),
-    outPerMonth: $("outPerMonth"),
+    outNote: $("outNote"),
   };
 
   // Stop if this page does not contain the calculator.
   if (!el.rows) return;
 
   const MAX_MONTHS = 24;
-  const fmt = new Intl.NumberFormat("en-US");
 
   /* ---------- helpers ---------- */
 
@@ -86,7 +446,7 @@
     const v = parseFloat(range.value);
     const pct = ((v - range.min) / (range.max - range.min)) * 100;
     range.style.setProperty("--fill", pct + "%");
-    out.textContent = v.toFixed(2) + "%";
+    out.textContent = pctFmt.format(v / 100);
   }
 
   /* ---------- calculation ---------- */
@@ -99,13 +459,13 @@
     const leadRate = parseFloat(el.leadRate.value) / 100;
     const prospectRate = parseFloat(el.prospectRate.value) / 100;
 
-    if (isNaN(start) || isNaN(end)) return { error: "Pick a start and an end date." };
-    if (end <= start) return { error: "The campaign must end after it starts." };
-    if (!(revenue >= 0)) return { error: "Total revenue must be 0 or more." };
-    if (!(orderValue > 0)) return { error: "Average order value must be above 0." };
+    if (isNaN(start) || isNaN(end)) return { error: t("errDates") };
+    if (end <= start) return { error: t("errOrder") };
+    if (!(revenue >= 0)) return { error: t("errRevenue") };
+    if (!(orderValue > 0)) return { error: t("errAov") };
 
     const months = monthsBetween(start, end);
-    if (months > MAX_MONTHS) return { error: `Keep the campaign within ${MAX_MONTHS} months.` };
+    if (months > MAX_MONTHS) return { error: t("errMax", { max: MAX_MONTHS }) };
 
     const customers = Math.ceil(revenue / orderValue);
     const leads = Math.ceil(customers / leadRate);
@@ -126,6 +486,15 @@
   }
 
   /* ---------- rendering ---------- */
+
+  function describeMonth(d) {
+    return (
+      `${t("month", { n: d.month })}: ` +
+      `${t("prospects")} ${fmt.format(d.prospects)}, ` +
+      `${t("leads")} ${fmt.format(d.leads)}, ` +
+      `${t("customers")} ${fmt.format(d.customers)}`
+    );
+  }
 
   function renderChart(data) {
     const scale = niceScale(data.prospects);
@@ -154,20 +523,17 @@
       }
       row._d = d;
       row.querySelector(".row-label").textContent = d.month;
-      row.setAttribute(
-        "aria-label",
-        `Month ${d.month}: ${d.prospects} prospects, ${d.leads} leads, ${d.customers} customers`
-      );
+      row.setAttribute("aria-label", describeMonth(d));
       if (!isNew) applyWidths(row, d, pct);
     });
 
     el.axis.innerHTML = "";
     for (let v = 0; v <= scale.max + 1e-9; v += scale.step) {
-      const t = document.createElement("span");
-      t.className = "tick";
-      t.style.left = pct(v);
-      t.textContent = fmt.format(Math.round(v));
-      el.axis.appendChild(t);
+      const tick = document.createElement("span");
+      tick.className = "tick";
+      tick.style.left = pct(v);
+      tick.textContent = fmt.format(Math.round(v));
+      el.axis.appendChild(tick);
     }
   }
 
@@ -186,12 +552,13 @@
   function update() {
     updateSliderLook(el.leadRate, el.leadRateOut);
     updateSliderLook(el.prospectRate, el.prospectRateOut);
+    hideTip();
 
     const r = calculate();
     if (r.error) {
       showError(r.error);
       clearChart();
-      [el.outCustomers, el.outLeads, el.outProspects, el.outMonths, el.outPerMonth]
+      [el.outCustomers, el.outLeads, el.outProspects, el.outNote]
         .forEach((n) => (n.textContent = "–"));
       return;
     }
@@ -200,8 +567,12 @@
     setStat(el.outCustomers, r.customers);
     setStat(el.outLeads, r.leads);
     setStat(el.outProspects, r.prospects);
-    el.outMonths.textContent = r.months;
-    el.outPerMonth.textContent = fmt.format(Math.ceil(r.prospects / r.months));
+
+    // Only numbers go into the HTML, the rest comes from our own dictionary.
+    el.outNote.innerHTML = t("note", {
+      months: `<b>${fmt.format(r.months)}</b> ${monthWord(r.months)}`,
+      perMonth: `<b>${fmt.format(Math.ceil(r.prospects / r.months))}</b>`,
+    });
 
     renderChart(r);
   }
@@ -213,10 +584,10 @@
     if (!row || !row._d) return hideTip();
     const d = row._d;
     el.tooltip.innerHTML =
-      `<strong>Month #${d.month}</strong>` +
-      `<span class="dot" style="background:var(--blue)"></span>Prospects: ${fmt.format(d.prospects)}<br>` +
-      `<span class="dot" style="background:var(--yellow)"></span>Leads: ${fmt.format(d.leads)}<br>` +
-      `<span class="dot" style="background:var(--red)"></span>Customers: ${fmt.format(d.customers)}`;
+      `<strong>${t("month", { n: d.month })}</strong>` +
+      `<span class="dot" style="background:var(--blue)"></span>${t("prospects")}: ${fmt.format(d.prospects)}<br>` +
+      `<span class="dot" style="background:var(--yellow)"></span>${t("leads")}: ${fmt.format(d.leads)}<br>` +
+      `<span class="dot" style="background:var(--red)"></span>${t("customers")}: ${fmt.format(d.customers)}`;
     el.tooltip.hidden = false;
 
     const plate = el.tooltip.offsetParent.getBoundingClientRect();
@@ -246,5 +617,6 @@
     input.addEventListener("input", update)
   );
 
+  refresh = update; // language changes now re-draw the calculator
   update();
 })();

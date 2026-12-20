@@ -17,28 +17,47 @@
       <span class="logo-brick" aria-hidden="true"><i></i><i></i></span>
       <span class="logo-text"><b>Lead</b>Predictor</span>
     </div>
-    <p class="tagline">Build your sales funnel, one brick at a time.</p>
+
+    <div class="header-right">
+      <p class="tagline" data-i18n="tagline">Build your sales funnel, one brick at a time.</p>
+
+      <label class="lang">
+        <span class="lang-label" data-i18n="language">Language</span>
+        <select id="langSelect" class="lang-select">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="bg">Български</option>
+          <option value="el">Ελληνικά</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="zh">中文</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main class="board">
 
     <!-- ===== Inputs (red plate) ===== -->
     <section class="plate plate--red inputs" aria-labelledby="inputs-title">
-      <h2 id="inputs-title" class="plate-title">Campaign Bricks</h2>
-      <p class="plate-sub">Tell us your goal and we'll stack the funnel.</p>
+      <h2 id="inputs-title" class="plate-title" data-i18n="inputsTitle">Campaign Bricks</h2>
+      <p class="plate-sub" data-i18n="inputsSub">Tell us your goal and we'll stack the funnel.</p>
 
       <label class="field">
-        <span class="field-label">Campaign Start</span>
+        <span class="field-label" data-i18n="startDate">Campaign Start</span>
         <input type="date" id="startDate" class="brick-input">
       </label>
 
       <label class="field">
-        <span class="field-label">Campaign End</span>
+        <span class="field-label" data-i18n="endDate">Campaign End</span>
         <input type="date" id="endDate" class="brick-input">
       </label>
 
       <label class="field">
-        <span class="field-label">Total Revenue</span>
+        <span class="field-label" data-i18n="revenue">Total Revenue</span>
         <span class="money">
           <span class="money-sign">$</span>
           <input type="number" id="revenue" class="brick-input" min="0" step="100" value="10000">
@@ -46,7 +65,7 @@
       </label>
 
       <label class="field">
-        <span class="field-label">Avg. Order Value</span>
+        <span class="field-label" data-i18n="orderValue">Avg. Order Value</span>
         <span class="money">
           <span class="money-sign">$</span>
           <input type="number" id="orderValue" class="brick-input" min="1" step="10" value="1000">
@@ -59,11 +78,11 @@
     <!-- ===== Chart (green baseplate) ===== -->
     <section class="plate plate--green chart-plate" aria-labelledby="chart-title">
       <div class="chart-head">
-        <h2 id="chart-title" class="plate-title">Monthly Funnel Tower</h2>
+        <h2 id="chart-title" class="plate-title" data-i18n="chartTitle">Monthly Funnel Tower</h2>
         <ul class="legend">
-          <li><span class="swatch swatch--blue"></span>Prospects</li>
-          <li><span class="swatch swatch--yellow"></span>Leads</li>
-          <li><span class="swatch swatch--red"></span>Customers</li>
+          <li><span class="swatch swatch--blue"></span><span data-i18n="prospects">Prospects</span></li>
+          <li><span class="swatch swatch--yellow"></span><span data-i18n="leads">Leads</span></li>
+          <li><span class="swatch swatch--red"></span><span data-i18n="customers">Customers</span></li>
         </ul>
       </div>
 
@@ -76,36 +95,33 @@
 
     <!-- ===== Results (yellow plate) ===== -->
     <section class="plate plate--yellow results" aria-labelledby="results-title">
-      <h2 id="results-title" class="plate-title">You Need</h2>
+      <h2 id="results-title" class="plate-title" data-i18n="resultsTitle">You Need</h2>
 
       <div class="stat stat--red">
         <span class="stat-value" id="outCustomers">0</span>
-        <span class="stat-label">Customers</span>
+        <span class="stat-label" data-i18n="customers">Customers</span>
       </div>
       <div class="stat stat--yellow">
         <span class="stat-value" id="outLeads">0</span>
-        <span class="stat-label">Leads</span>
+        <span class="stat-label" data-i18n="leads">Leads</span>
       </div>
       <div class="stat stat--blue">
         <span class="stat-value" id="outProspects">0</span>
-        <span class="stat-label">Prospects</span>
+        <span class="stat-label" data-i18n="prospects">Prospects</span>
       </div>
 
-      <p class="stat-note">
-        over <b id="outMonths">0</b> months ·
-        <b id="outPerMonth">0</b> prospects / month
-      </p>
+      <p class="stat-note" id="outNote"></p>
     </section>
 
     <!-- ===== Sliders (blue plate) ===== -->
-    <section class="plate plate--blue sliders" aria-label="Response rates">
+    <section class="plate plate--blue sliders" data-i18n-aria="ratesAria" aria-label="Response rates">
       <div class="slider-row">
-        <label for="leadRate" class="field-label">Lead Response Rate</label>
+        <label for="leadRate" class="field-label" data-i18n="leadRate">Lead Response Rate</label>
         <input type="range" id="leadRate" class="brick-range" min="1" max="100" step="0.5" value="40">
         <output id="leadRateOut" for="leadRate" class="range-out">40.00%</output>
       </div>
       <div class="slider-row">
-        <label for="prospectRate" class="field-label">Prospect Response Rate</label>
+        <label for="prospectRate" class="field-label" data-i18n="prospectRate">Prospect Response Rate</label>
         <input type="range" id="prospectRate" class="brick-range" min="1" max="100" step="0.5" value="20">
         <output id="prospectRateOut" for="prospectRate" class="range-out">20.00%</output>
       </div>
