@@ -24,6 +24,9 @@
   const I18N = {
     en: {
       locale: "en-US",
+      defaultCurrency: "USD",
+      currency: "Currency",
+      goal: "Revenue goal: {amount}",
       pageTitle: "Lead Predictor — Brick Calculator",
       language: "Language",
       tagline: "Build your sales funnel, one brick at a time.",
@@ -53,6 +56,9 @@
 
     de: {
       locale: "de-DE",
+      defaultCurrency: "EUR",
+      currency: "Währung",
+      goal: "Umsatzziel: {amount}",
       pageTitle: "Lead Predictor — Baustein-Rechner",
       language: "Sprache",
       tagline: "Bau deinen Verkaufstrichter – Stein für Stein.",
@@ -82,6 +88,9 @@
 
     bg: {
       locale: "bg-BG",
+      defaultCurrency: "EUR",
+      currency: "Валута",
+      goal: "Цел за приходи: {amount}",
       pageTitle: "Lead Predictor — Калкулатор от тухлички",
       language: "Език",
       tagline: "Изградете фунията си за продажби – тухличка по тухличка.",
@@ -111,6 +120,9 @@
 
     el: {
       locale: "el-GR",
+      defaultCurrency: "EUR",
+      currency: "Νόμισμα",
+      goal: "Στόχος εσόδων: {amount}",
       pageTitle: "Lead Predictor — Υπολογιστής με τουβλάκια",
       language: "Γλώσσα",
       tagline: "Χτίστε το χωνί πωλήσεών σας, τουβλάκι-τουβλάκι.",
@@ -140,6 +152,9 @@
 
     es: {
       locale: "es-ES",
+      defaultCurrency: "EUR",
+      currency: "Moneda",
+      goal: "Objetivo de ingresos: {amount}",
       pageTitle: "Lead Predictor — Calculadora de bloques",
       language: "Idioma",
       tagline: "Construye tu embudo de ventas, bloque a bloque.",
@@ -169,6 +184,9 @@
 
     fr: {
       locale: "fr-FR",
+      defaultCurrency: "EUR",
+      currency: "Devise",
+      goal: "Objectif de CA : {amount}",
       pageTitle: "Lead Predictor — Calculateur en briques",
       language: "Langue",
       tagline: "Construisez votre entonnoir de vente, brique par brique.",
@@ -198,6 +216,9 @@
 
     pt: {
       locale: "pt-PT",
+      defaultCurrency: "EUR",
+      currency: "Moeda",
+      goal: "Meta de receita: {amount}",
       pageTitle: "Lead Predictor — Calculadora de peças",
       language: "Idioma",
       tagline: "Construa o seu funil de vendas, peça a peça.",
@@ -227,6 +248,9 @@
 
     ru: {
       locale: "ru-RU",
+      defaultCurrency: "RUB",
+      currency: "Валюта",
+      goal: "Цель по выручке: {amount}",
       pageTitle: "Lead Predictor — Калькулятор из кирпичиков",
       language: "Язык",
       tagline: "Постройте воронку продаж — кирпичик за кирпичиком.",
@@ -256,6 +280,9 @@
 
     uk: {
       locale: "uk-UA",
+      defaultCurrency: "UAH",
+      currency: "Валюта",
+      goal: "Ціль за доходом: {amount}",
       pageTitle: "Lead Predictor — Калькулятор із цеглинок",
       language: "Мова",
       tagline: "Побудуйте воронку продажів — цеглинка за цеглинкою.",
@@ -285,6 +312,9 @@
 
     zh: {
       locale: "zh-CN",
+      defaultCurrency: "CNY",
+      currency: "货币",
+      goal: "收入目标：{amount}",
       pageTitle: "Lead Predictor — 积木计算器",
       language: "语言",
       tagline: "一块一块积木，搭建你的销售漏斗。",
@@ -313,11 +343,35 @@
     },
   };
 
+  /* Currencies of the countries where these languages are mostly spoken.
+     No exchange rates: amounts are simply read in the chosen currency. */
+  const CURRENCIES = {
+    USD: "$",    // English — United States
+    GBP: "£",    // English — United Kingdom
+    EUR: "€",    // German, Greek, Spanish, French, Portuguese, Bulgarian (euro since 2026)
+    CHF: "CHF",  // German, French — Switzerland
+    MXN: "MX$",  // Spanish — Mexico
+    BRL: "R$",   // Portuguese — Brazil
+    RUB: "₽",    // Russian — Russia
+    UAH: "₴",    // Ukrainian — Ukraine
+    CNY: "¥",    // Chinese — China
+  };
+
   const STORAGE_KEY = "leadPredictor.lang";
+  const CURRENCY_KEY = "leadPredictor.currency";
   let lang = "en";
+  let currency = "USD";
   let fmt = new Intl.NumberFormat("en-US");
   let pctFmt;
+  let moneyFmt;
   let refresh = function () {}; // re-draws the calculator; set below
+
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+  }
+  function load(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
 
   function t(key, vars) {
     const text = I18N[lang][key] !== undefined ? I18N[lang][key] : I18N.en[key];
@@ -352,25 +406,76 @@
 
     const select = document.getElementById("langSelect");
     if (select) select.value = lang;
+    store(STORAGE_KEY, lang);
 
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage blocked */ }
+    fillCurrencyOptions(); // currency names are shown in the page language
+    applyCurrency(currency);
+  }
+
+  // Lists the currencies with names in the current language, e.g. "€ EUR · Euro".
+  function fillCurrencyOptions() {
+    const select = document.getElementById("currencySelect");
+    if (!select) return;
+    let names = null;
+    try { names = new Intl.DisplayNames([I18N[lang].locale], { type: "currency" }); } catch (e) { /* old browser */ }
+    select.innerHTML = "";
+    Object.keys(CURRENCIES).forEach((code) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      const name = names ? names.of(code) : "";
+      opt.textContent = `${CURRENCIES[code]} ${code}` + (name ? ` · ${name}` : "");
+      select.appendChild(opt);
+    });
+    select.value = currency;
+  }
+
+  function applyCurrency(code) {
+    currency = CURRENCIES[code] ? code : I18N[lang].defaultCurrency;
+    moneyFmt = new Intl.NumberFormat(I18N[lang].locale, {
+      style: "currency",
+      currency: currency,
+      maximumFractionDigits: 0,
+    });
+
+    // Put the symbol inside the money boxes and make room for it.
+    document.querySelectorAll(".money").forEach((box) => {
+      const sign = box.querySelector(".money-sign");
+      const input = box.querySelector("input");
+      sign.textContent = CURRENCIES[currency];
+      input.style.paddingLeft = sign.offsetWidth + 20 + "px";
+    });
+
+    const select = document.getElementById("currencySelect");
+    if (select) select.value = currency;
+    store(CURRENCY_KEY, currency);
     refresh();
   }
 
   function initialLanguage() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && I18N[saved]) return saved;
-    } catch (e) { /* storage blocked */ }
+    const saved = load(STORAGE_KEY);
+    if (saved && I18N[saved]) return saved;
     const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
     return I18N[browser] ? browser : "en";
   }
 
   const langSelect = document.getElementById("langSelect");
   if (langSelect) {
-    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+    // Picking a language also switches to that region's usual currency.
+    langSelect.addEventListener("change", () => {
+      currency = I18N[langSelect.value].defaultCurrency;
+      applyLanguage(langSelect.value);
+    });
   }
-  applyLanguage(initialLanguage());
+  const currencySelect = document.getElementById("currencySelect");
+  if (currencySelect) {
+    currencySelect.addEventListener("change", () => applyCurrency(currencySelect.value));
+  }
+
+  // First visit: language from the browser + its currency. Later: the saved choices.
+  const startLang = initialLanguage();
+  const savedCurrency = load(CURRENCY_KEY);
+  currency = CURRENCIES[savedCurrency] ? savedCurrency : I18N[startLang].defaultCurrency;
+  applyLanguage(startLang);
 
   /* =======================================================
      2. Calculator
@@ -395,6 +500,7 @@
     outLeads: $("outLeads"),
     outProspects: $("outProspects"),
     outNote: $("outNote"),
+    outGoal: $("outGoal"),
   };
 
   // Stop if this page does not contain the calculator.
@@ -482,7 +588,7 @@
       });
     }
 
-    return { months, customers, leads, prospects, perMonth };
+    return { months, revenue, customers, leads, prospects, perMonth };
   }
 
   /* ---------- rendering ---------- */
@@ -558,7 +664,7 @@
     if (r.error) {
       showError(r.error);
       clearChart();
-      [el.outCustomers, el.outLeads, el.outProspects, el.outNote]
+      [el.outCustomers, el.outLeads, el.outProspects, el.outNote, el.outGoal]
         .forEach((n) => (n.textContent = "–"));
       return;
     }
@@ -573,6 +679,8 @@
       months: `<b>${fmt.format(r.months)}</b> ${monthWord(r.months)}`,
       perMonth: `<b>${fmt.format(Math.ceil(r.prospects / r.months))}</b>`,
     });
+
+    el.outGoal.textContent = t("goal", { amount: moneyFmt.format(r.revenue) });
 
     renderChart(r);
   }

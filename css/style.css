@@ -106,24 +106,27 @@ body {
 
 /* ---------- Language picker: a little blue brick ---------- */
 .lang {
+  --lc: var(--blue);
+  --lc-d: var(--blue-d);
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--blue);
+  background: var(--lc);
   color: var(--white);
   font-weight: 600;
   font-size: .9rem;
   padding: 6px 8px 6px 12px;
   border-radius: 6px;
-  box-shadow: 0 5px 0 var(--blue-d);
+  box-shadow: 0 5px 0 var(--lc-d);
 }
+.lang--yellow { --lc: var(--yellow); --lc-d: var(--yellow-d); color: var(--ink); }
 .lang::before {                       /* studs on top */
   content: "";
   position: absolute;
   left: 10px; right: 10px;
   top: -6px; height: 6px;
-  background: radial-gradient(ellipse 7px 6px at 50% 100%, var(--blue) 0 98%, transparent 100%);
+  background: radial-gradient(ellipse 7px 6px at 50% 100%, var(--lc) 0 98%, transparent 100%);
   background-size: 20px 6px;
   background-repeat: repeat-x;
 }
@@ -405,6 +408,17 @@ body {
 }
 
 .stat-note { margin: 4px 0 0; font-size: .9rem; }
+
+.stat-goal {
+  margin: 0;
+  align-self: flex-start;
+  font-size: .9rem;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
 
 /* ---------- Sliders ---------- */
 .sliders { display: grid; gap: 22px; }

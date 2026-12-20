@@ -36,6 +36,14 @@
           <option value="zh">中文</option>
         </select>
       </label>
+
+      <label class="lang lang--yellow">
+        <span class="lang-label" data-i18n="currency">Currency</span>
+        <!-- options are filled in by js/script.js, with names in the page language -->
+        <select id="currencySelect" class="lang-select">
+          <option value="USD">$ USD</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -111,6 +119,7 @@
       </div>
 
       <p class="stat-note" id="outNote"></p>
+      <p class="stat-goal" id="outGoal"></p>
     </section>
 
     <!-- ===== Sliders (blue plate) ===== -->
