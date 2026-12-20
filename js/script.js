@@ -104,14 +104,14 @@
       revenue: "Общи приходи",
       orderValue: "Средна стойност на поръчка",
       chartTitle: "Месечна кула на фунията",
-      prospects: "Потенциални клиенти",
-      leads: "Лийдове",
+      prospects: "Контакти",
+      leads: "Потенциални клиенти",
       customers: "Клиенти",
       resultsTitle: "Нужни са ви",
-      note: "за {months} · {perMonth} потенциални клиенти / месец",
+      note: "за {months} · {perMonth} контакти / месец",
       monthWord: { one: "месец", other: "месеца" },
-      leadRate: "Процент отговор на лийдове",
-      prospectRate: "Процент отговор на потенциални клиенти",
+      leadRate: "Процент на отговорите от потенциални клиенти",
+      prospectRate: "Процент на отговорите от контакти",
       ratesAria: "Проценти на отговор",
       month: "Месец {n}",
       errDates: "Изберете начална и крайна дата.",
@@ -555,7 +555,31 @@
         void brick.offsetWidth; // restart the animation
         brick.classList.add("pop");
       }
+      mascotReact("cheer");
     }
+  }
+
+  /* ---------- mascot: the office-worker figure ---------- */
+
+  const mascot = $("mascot");
+  let mascotReady = false;               // wait until he has walked in
+  setTimeout(() => { mascotReady = true; }, 2000);
+
+  // Play a one-off reaction ("cheer" = hop, "wave" = wave hello).
+  function mascotReact(kind) {
+    if (!mascot || !mascotReady) return;
+    mascot.classList.remove(kind);
+    void mascot.offsetWidth;             // restart the animation
+    mascot.classList.add(kind);
+    clearTimeout(mascot["_t" + kind]);
+    mascot["_t" + kind] = setTimeout(() => mascot.classList.remove(kind), 1500);
+  }
+
+  if (mascot) {
+    mascot.addEventListener("click", () => {
+      mascotReact("cheer");
+      mascotReact("wave");
+    });
   }
 
   function updateSliderLook(range, out) {
@@ -572,8 +596,8 @@
     const end = new Date(el.end.value);
     const revenue = parseFloat(el.revenue.value);
     const orderValue = parseFloat(el.orderValue.value);
-    const leadRate = parseFloat(el.leadRate.value) / 100;
-    const prospectRate = parseFloat(el.prospectRate.value) / 100;
+    const leadRate = parseFloat(el.leadRate.value);         // percent, e.g. 40
+    const prospectRate = parseFloat(el.prospectRate.value); // percent, e.g. 20
 
     if (isNaN(start) || isNaN(end)) return { error: t("errDates") };
     if (end <= start) return { error: t("errOrder") };
@@ -584,9 +608,15 @@
     if (months > MAX_MONTHS) return { error: t("errMax", { max: MAX_MONTHS }) };
 
     // An order value of 0 means "not filled in yet": show zeros, not an error.
+    // Formula 01: customers = revenue / average order value
     const customers = orderValue > 0 ? Math.ceil(revenue / orderValue) : 0;
-    const leads = Math.ceil(customers / leadRate);
-    const prospects = Math.ceil(leads / prospectRate);
+    // Formula 02: leads = customers * 100 / lead response rate (%)
+    const leads = Math.ceil((customers * 100) / leadRate);
+    // Formula 03: prospects = leads * 100 / prospect response rate (%)
+    const prospects = Math.ceil((leads * 100) / prospectRate);
+    // (Math.ceil: you can't win part of a customer, so always round up to whole people.
+    //  Multiplying by 100 first, as in the formulas, avoids decimal rounding errors
+    //  like 21 / 0.35 = 60.00000000000001 → 61.)
 
     const perMonth = [];
     for (let m = 1; m <= months; m++) {
@@ -704,8 +734,8 @@
     const d = row._d;
     el.tooltip.innerHTML =
       `<strong>${t("month", { n: d.month })}</strong>` +
-      `<span class="dot" style="background:var(--blue)"></span>${t("prospects")}: ${fmt.format(d.prospects)}<br>` +
-      `<span class="dot" style="background:var(--yellow)"></span>${t("leads")}: ${fmt.format(d.leads)}<br>` +
+      `<span class="dot" style="background:var(--sky)"></span>${t("prospects")}: ${fmt.format(d.prospects)}<br>` +
+      `<span class="dot" style="background:var(--beige)"></span>${t("leads")}: ${fmt.format(d.leads)}<br>` +
       `<span class="dot" style="background:var(--red)"></span>${t("customers")}: ${fmt.format(d.customers)}`;
     el.tooltip.hidden = false;
 
