@@ -36,6 +36,19 @@
           <option value="zh">中文</option>
         </select>
       </label>
+
+      <label class="lang lang--yellow">
+        <span class="lang-label" data-i18n="currency">Currency</span>
+        <!-- options are filled in by js/script.js, with names in the page language -->
+        <select id="currencySelect" class="lang-select">
+          <option value="USD">$ USD</option>
+        </select>
+      </label>
+
+      <!-- day / night switch; js/script.js sets the icon and the label -->
+      <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch to night mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
     </div>
   </header>
 
@@ -68,11 +81,16 @@
         <span class="field-label" data-i18n="orderValue">Avg. Order Value</span>
         <span class="money">
           <span class="money-sign">$</span>
-          <input type="number" id="orderValue" class="brick-input" min="1" step="10" value="1000">
+          <input type="number" id="orderValue" class="brick-input" min="0" step="10" value="1000">
         </span>
       </label>
 
       <p class="error" id="error" role="alert" hidden></p>
+
+      <button type="button" id="resetBtn" class="reset-btn">
+        <span class="reset-icon" aria-hidden="true">↺</span>
+        <span data-i18n="reset">Reset</span>
+      </button>
     </section>
 
     <!-- ===== Chart (green baseplate) ===== -->
@@ -111,6 +129,7 @@
       </div>
 
       <p class="stat-note" id="outNote"></p>
+      <p class="stat-goal" id="outGoal"></p>
     </section>
 
     <!-- ===== Sliders (blue plate) ===== -->

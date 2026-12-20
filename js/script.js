@@ -24,6 +24,12 @@
   const I18N = {
     en: {
       locale: "en-US",
+      themeDark: "Switch to night mode",
+      themeLight: "Switch to day mode",
+      reset: "Reset",
+      defaultCurrency: "USD",
+      currency: "Currency",
+      goal: "Revenue goal: {amount}",
       pageTitle: "Lead Predictor — Brick Calculator",
       language: "Language",
       tagline: "Build your sales funnel, one brick at a time.",
@@ -53,6 +59,12 @@
 
     de: {
       locale: "de-DE",
+      themeDark: "Nachtmodus einschalten",
+      themeLight: "Tagmodus einschalten",
+      reset: "Zurücksetzen",
+      defaultCurrency: "EUR",
+      currency: "Währung",
+      goal: "Umsatzziel: {amount}",
       pageTitle: "Lead Predictor — Baustein-Rechner",
       language: "Sprache",
       tagline: "Bau deinen Verkaufstrichter – Stein für Stein.",
@@ -82,6 +94,12 @@
 
     bg: {
       locale: "bg-BG",
+      themeDark: "Включи нощен режим",
+      themeLight: "Включи дневен режим",
+      reset: "Нулиране",
+      defaultCurrency: "EUR",
+      currency: "Валута",
+      goal: "Цел за приходи: {amount}",
       pageTitle: "Lead Predictor — Калкулатор от тухлички",
       language: "Език",
       tagline: "Изградете фунията си за продажби – тухличка по тухличка.",
@@ -111,6 +129,12 @@
 
     el: {
       locale: "el-GR",
+      themeDark: "Ενεργοποίηση νυχτερινής λειτουργίας",
+      themeLight: "Ενεργοποίηση ημερήσιας λειτουργίας",
+      reset: "Επαναφορά",
+      defaultCurrency: "EUR",
+      currency: "Νόμισμα",
+      goal: "Στόχος εσόδων: {amount}",
       pageTitle: "Lead Predictor — Υπολογιστής με τουβλάκια",
       language: "Γλώσσα",
       tagline: "Χτίστε το χωνί πωλήσεών σας, τουβλάκι-τουβλάκι.",
@@ -140,6 +164,12 @@
 
     es: {
       locale: "es-ES",
+      themeDark: "Activar modo noche",
+      themeLight: "Activar modo día",
+      reset: "Restablecer",
+      defaultCurrency: "EUR",
+      currency: "Moneda",
+      goal: "Objetivo de ingresos: {amount}",
       pageTitle: "Lead Predictor — Calculadora de bloques",
       language: "Idioma",
       tagline: "Construye tu embudo de ventas, bloque a bloque.",
@@ -169,6 +199,12 @@
 
     fr: {
       locale: "fr-FR",
+      themeDark: "Activer le mode nuit",
+      themeLight: "Activer le mode jour",
+      reset: "Réinitialiser",
+      defaultCurrency: "EUR",
+      currency: "Devise",
+      goal: "Objectif de CA : {amount}",
       pageTitle: "Lead Predictor — Calculateur en briques",
       language: "Langue",
       tagline: "Construisez votre entonnoir de vente, brique par brique.",
@@ -198,6 +234,12 @@
 
     pt: {
       locale: "pt-PT",
+      themeDark: "Ativar modo noturno",
+      themeLight: "Ativar modo diurno",
+      reset: "Repor",
+      defaultCurrency: "EUR",
+      currency: "Moeda",
+      goal: "Meta de receita: {amount}",
       pageTitle: "Lead Predictor — Calculadora de peças",
       language: "Idioma",
       tagline: "Construa o seu funil de vendas, peça a peça.",
@@ -227,6 +269,12 @@
 
     ru: {
       locale: "ru-RU",
+      themeDark: "Включить ночной режим",
+      themeLight: "Включить дневной режим",
+      reset: "Сбросить",
+      defaultCurrency: "RUB",
+      currency: "Валюта",
+      goal: "Цель по выручке: {amount}",
       pageTitle: "Lead Predictor — Калькулятор из кирпичиков",
       language: "Язык",
       tagline: "Постройте воронку продаж — кирпичик за кирпичиком.",
@@ -256,6 +304,12 @@
 
     uk: {
       locale: "uk-UA",
+      themeDark: "Увімкнути нічний режим",
+      themeLight: "Увімкнути денний режим",
+      reset: "Скинути",
+      defaultCurrency: "UAH",
+      currency: "Валюта",
+      goal: "Ціль за доходом: {amount}",
       pageTitle: "Lead Predictor — Калькулятор із цеглинок",
       language: "Мова",
       tagline: "Побудуйте воронку продажів — цеглинка за цеглинкою.",
@@ -285,6 +339,12 @@
 
     zh: {
       locale: "zh-CN",
+      themeDark: "切换到夜间模式",
+      themeLight: "切换到日间模式",
+      reset: "重置",
+      defaultCurrency: "CNY",
+      currency: "货币",
+      goal: "收入目标：{amount}",
       pageTitle: "Lead Predictor — 积木计算器",
       language: "语言",
       tagline: "一块一块积木，搭建你的销售漏斗。",
@@ -313,11 +373,35 @@
     },
   };
 
+  /* Currencies of the countries where these languages are mostly spoken.
+     No exchange rates: amounts are simply read in the chosen currency. */
+  const CURRENCIES = {
+    USD: "$",    // English — United States
+    GBP: "£",    // English — United Kingdom
+    EUR: "€",    // German, Greek, Spanish, French, Portuguese, Bulgarian (euro since 2026)
+    CHF: "CHF",  // German, French — Switzerland
+    MXN: "MX$",  // Spanish — Mexico
+    BRL: "R$",   // Portuguese — Brazil
+    RUB: "₽",    // Russian — Russia
+    UAH: "₴",    // Ukrainian — Ukraine
+    CNY: "¥",    // Chinese — China
+  };
+
   const STORAGE_KEY = "leadPredictor.lang";
+  const CURRENCY_KEY = "leadPredictor.currency";
   let lang = "en";
+  let currency = "USD";
   let fmt = new Intl.NumberFormat("en-US");
   let pctFmt;
+  let moneyFmt;
   let refresh = function () {}; // re-draws the calculator; set below
+
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+  }
+  function load(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
 
   function t(key, vars) {
     const text = I18N[lang][key] !== undefined ? I18N[lang][key] : I18N.en[key];
@@ -352,25 +436,119 @@
 
     const select = document.getElementById("langSelect");
     if (select) select.value = lang;
+    store(STORAGE_KEY, lang);
 
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage blocked */ }
+    updateThemeButton();   // its label is translated too
+    fillCurrencyOptions(); // currency names are shown in the page language
+    applyCurrency(currency);
+  }
+
+  // Lists the currencies with names in the current language, e.g. "€ EUR · Euro".
+  function fillCurrencyOptions() {
+    const select = document.getElementById("currencySelect");
+    if (!select) return;
+    let names = null;
+    try { names = new Intl.DisplayNames([I18N[lang].locale], { type: "currency" }); } catch (e) { /* old browser */ }
+    select.innerHTML = "";
+    Object.keys(CURRENCIES).forEach((code) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      const name = names ? names.of(code) : "";
+      opt.textContent = `${CURRENCIES[code]} ${code}` + (name ? ` · ${name}` : "");
+      select.appendChild(opt);
+    });
+    select.value = currency;
+  }
+
+  function applyCurrency(code) {
+    currency = CURRENCIES[code] ? code : I18N[lang].defaultCurrency;
+    moneyFmt = new Intl.NumberFormat(I18N[lang].locale, {
+      style: "currency",
+      currency: currency,
+      maximumFractionDigits: 0,
+    });
+
+    // Put the symbol inside the money boxes and make room for it.
+    document.querySelectorAll(".money").forEach((box) => {
+      const sign = box.querySelector(".money-sign");
+      const input = box.querySelector("input");
+      sign.textContent = CURRENCIES[currency];
+      input.style.paddingLeft = sign.offsetWidth + 20 + "px";
+    });
+
+    const select = document.getElementById("currencySelect");
+    if (select) select.value = currency;
+    store(CURRENCY_KEY, currency);
     refresh();
   }
 
   function initialLanguage() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && I18N[saved]) return saved;
-    } catch (e) { /* storage blocked */ }
+    const saved = load(STORAGE_KEY);
+    if (saved && I18N[saved]) return saved;
     const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
     return I18N[browser] ? browser : "en";
   }
 
   const langSelect = document.getElementById("langSelect");
   if (langSelect) {
-    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+    // Picking a language also switches to that region's usual currency.
+    langSelect.addEventListener("change", () => {
+      currency = I18N[langSelect.value].defaultCurrency;
+      applyLanguage(langSelect.value);
+    });
   }
-  applyLanguage(initialLanguage());
+  const currencySelect = document.getElementById("currencySelect");
+  if (currencySelect) {
+    currencySelect.addEventListener("change", () => applyCurrency(currencySelect.value));
+  }
+
+  /* ---------- Day / night theme ----------
+     Follows the computer's dark/light setting until the toggle is used;
+     after that the chosen theme is remembered. */
+
+  const THEME_KEY = "leadPredictor.theme";
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  let theme = "light";
+
+  function applyTheme(name) {
+    theme = name === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    updateThemeButton();
+  }
+
+  function updateThemeButton() {
+    const btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    const label = theme === "dark" ? t("themeLight") : t("themeDark");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    btn.setAttribute("aria-pressed", theme === "dark");
+    btn.querySelector(".theme-icon").textContent = theme === "dark" ? "☀" : "☾";
+  }
+
+  const savedTheme = load(THEME_KEY);
+  applyTheme(savedTheme || (darkQuery && darkQuery.matches ? "dark" : "light"));
+
+  // If the visitor never chose, keep following the computer's setting live.
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", (e) => {
+      if (!load(THEME_KEY)) applyTheme(e.matches ? "dark" : "light");
+    });
+  }
+
+  const themeBtn = document.getElementById("themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      applyTheme(theme === "dark" ? "light" : "dark");
+      store(THEME_KEY, theme);
+    });
+  }
+
+  // First visit: language from the browser + its currency. Later: the saved choices.
+  const startLang = initialLanguage();
+  const savedCurrency = load(CURRENCY_KEY);
+  currency = CURRENCIES[savedCurrency] ? savedCurrency : I18N[startLang].defaultCurrency;
+  applyLanguage(startLang);
 
   /* =======================================================
      2. Calculator
@@ -395,6 +573,7 @@
     outLeads: $("outLeads"),
     outProspects: $("outProspects"),
     outNote: $("outNote"),
+    outGoal: $("outGoal"),
   };
 
   // Stop if this page does not contain the calculator.
@@ -462,12 +641,13 @@
     if (isNaN(start) || isNaN(end)) return { error: t("errDates") };
     if (end <= start) return { error: t("errOrder") };
     if (!(revenue >= 0)) return { error: t("errRevenue") };
-    if (!(orderValue > 0)) return { error: t("errAov") };
+    if (!(orderValue >= 0)) return { error: t("errAov") };
 
     const months = monthsBetween(start, end);
     if (months > MAX_MONTHS) return { error: t("errMax", { max: MAX_MONTHS }) };
 
-    const customers = Math.ceil(revenue / orderValue);
+    // An order value of 0 means "not filled in yet": show zeros, not an error.
+    const customers = orderValue > 0 ? Math.ceil(revenue / orderValue) : 0;
     const leads = Math.ceil(customers / leadRate);
     const prospects = Math.ceil(leads / prospectRate);
 
@@ -482,7 +662,7 @@
       });
     }
 
-    return { months, customers, leads, prospects, perMonth };
+    return { months, revenue, customers, leads, prospects, perMonth };
   }
 
   /* ---------- rendering ---------- */
@@ -558,7 +738,7 @@
     if (r.error) {
       showError(r.error);
       clearChart();
-      [el.outCustomers, el.outLeads, el.outProspects, el.outNote]
+      [el.outCustomers, el.outLeads, el.outProspects, el.outNote, el.outGoal]
         .forEach((n) => (n.textContent = "–"));
       return;
     }
@@ -573,6 +753,8 @@
       months: `<b>${fmt.format(r.months)}</b> ${monthWord(r.months)}`,
       perMonth: `<b>${fmt.format(Math.ceil(r.prospects / r.months))}</b>`,
     });
+
+    el.outGoal.textContent = t("goal", { amount: moneyFmt.format(r.revenue) });
 
     renderChart(r);
   }
@@ -606,16 +788,39 @@
 
   /* ---------- init ---------- */
 
-  const today = new Date();
-  const sixMonths = new Date(today);
-  sixMonths.setMonth(sixMonths.getMonth() + 6);
-  sixMonths.setDate(sixMonths.getDate() - 4);
-  el.start.value = toISODate(today);
-  el.end.value = toISODate(sixMonths);
+  const inputs = [el.start, el.end, el.revenue, el.orderValue, el.leadRate, el.prospectRate];
 
-  [el.start, el.end, el.revenue, el.orderValue, el.leadRate, el.prospectRate].forEach((input) =>
-    input.addEventListener("input", update)
-  );
+  // Default values: today → about 6 months later, and the numbers written
+  // in the HTML (value="…"), which the browser keeps as defaultValue.
+  function setDefaults() {
+    const today = new Date();
+    const sixMonths = new Date(today);
+    sixMonths.setMonth(sixMonths.getMonth() + 6);
+    sixMonths.setDate(sixMonths.getDate() - 4);
+    el.start.value = toISODate(today);
+    el.end.value = toISODate(sixMonths);
+    [el.revenue, el.orderValue, el.leadRate, el.prospectRate].forEach((input) => {
+      input.value = input.defaultValue;
+    });
+  }
+
+  inputs.forEach((input) => input.addEventListener("input", update));
+
+  const resetBtn = $("resetBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      setDefaults();
+      el.revenue.value = 0;    // money boxes start empty (0) after a reset
+      el.orderValue.value = 0;
+      clearChart(); // rebuild the tower so the bricks slide in again
+      update();
+      resetBtn.classList.remove("spin");
+      void resetBtn.offsetWidth; // restart the animation
+      resetBtn.classList.add("spin");
+    });
+  }
+
+  setDefaults();
 
   refresh = update; // language changes now re-draw the calculator
   update();
