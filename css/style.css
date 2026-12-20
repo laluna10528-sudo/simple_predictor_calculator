@@ -252,6 +252,45 @@ body {
   border-radius: 6px;
 }
 
+/* ---------- Reset button: a yellow 2×4 brick ---------- */
+.reset-btn {
+  position: relative;
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--yellow-d);
+  transition: transform .1s, box-shadow .1s;
+}
+.reset-btn::before {                  /* studs on top */
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px;
+  top: -7px; height: 7px;
+  background: radial-gradient(ellipse 8px 7px at 50% 100%, var(--yellow) 0 98%, transparent 100%);
+  background-size: 24px 7px;
+  background-repeat: repeat-x;
+}
+.reset-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--yellow-d); }
+/* pressed: the brick clicks down onto the plate */
+.reset-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--yellow-d); }
+.reset-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+.reset-icon { display: inline-block; font-size: 1.2rem; line-height: 1; }
+.reset-btn.spin .reset-icon { animation: spin .5s ease; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+
 /* ---------- Chart ---------- */
 .chart-plate {
   /* the chart sits on its own green baseplate */

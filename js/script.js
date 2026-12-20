@@ -24,6 +24,7 @@
   const I18N = {
     en: {
       locale: "en-US",
+      reset: "Reset",
       defaultCurrency: "USD",
       currency: "Currency",
       goal: "Revenue goal: {amount}",
@@ -56,6 +57,7 @@
 
     de: {
       locale: "de-DE",
+      reset: "Zurücksetzen",
       defaultCurrency: "EUR",
       currency: "Währung",
       goal: "Umsatzziel: {amount}",
@@ -88,6 +90,7 @@
 
     bg: {
       locale: "bg-BG",
+      reset: "Нулиране",
       defaultCurrency: "EUR",
       currency: "Валута",
       goal: "Цел за приходи: {amount}",
@@ -120,6 +123,7 @@
 
     el: {
       locale: "el-GR",
+      reset: "Επαναφορά",
       defaultCurrency: "EUR",
       currency: "Νόμισμα",
       goal: "Στόχος εσόδων: {amount}",
@@ -152,6 +156,7 @@
 
     es: {
       locale: "es-ES",
+      reset: "Restablecer",
       defaultCurrency: "EUR",
       currency: "Moneda",
       goal: "Objetivo de ingresos: {amount}",
@@ -184,6 +189,7 @@
 
     fr: {
       locale: "fr-FR",
+      reset: "Réinitialiser",
       defaultCurrency: "EUR",
       currency: "Devise",
       goal: "Objectif de CA : {amount}",
@@ -216,6 +222,7 @@
 
     pt: {
       locale: "pt-PT",
+      reset: "Repor",
       defaultCurrency: "EUR",
       currency: "Moeda",
       goal: "Meta de receita: {amount}",
@@ -248,6 +255,7 @@
 
     ru: {
       locale: "ru-RU",
+      reset: "Сбросить",
       defaultCurrency: "RUB",
       currency: "Валюта",
       goal: "Цель по выручке: {amount}",
@@ -280,6 +288,7 @@
 
     uk: {
       locale: "uk-UA",
+      reset: "Скинути",
       defaultCurrency: "UAH",
       currency: "Валюта",
       goal: "Ціль за доходом: {amount}",
@@ -312,6 +321,7 @@
 
     zh: {
       locale: "zh-CN",
+      reset: "重置",
       defaultCurrency: "CNY",
       currency: "货币",
       goal: "收入目标：{amount}",
@@ -568,12 +578,13 @@
     if (isNaN(start) || isNaN(end)) return { error: t("errDates") };
     if (end <= start) return { error: t("errOrder") };
     if (!(revenue >= 0)) return { error: t("errRevenue") };
-    if (!(orderValue > 0)) return { error: t("errAov") };
+    if (!(orderValue >= 0)) return { error: t("errAov") };
 
     const months = monthsBetween(start, end);
     if (months > MAX_MONTHS) return { error: t("errMax", { max: MAX_MONTHS }) };
 
-    const customers = Math.ceil(revenue / orderValue);
+    // An order value of 0 means "not filled in yet": show zeros, not an error.
+    const customers = orderValue > 0 ? Math.ceil(revenue / orderValue) : 0;
     const leads = Math.ceil(customers / leadRate);
     const prospects = Math.ceil(leads / prospectRate);
 
@@ -714,16 +725,39 @@
 
   /* ---------- init ---------- */
 
-  const today = new Date();
-  const sixMonths = new Date(today);
-  sixMonths.setMonth(sixMonths.getMonth() + 6);
-  sixMonths.setDate(sixMonths.getDate() - 4);
-  el.start.value = toISODate(today);
-  el.end.value = toISODate(sixMonths);
+  const inputs = [el.start, el.end, el.revenue, el.orderValue, el.leadRate, el.prospectRate];
 
-  [el.start, el.end, el.revenue, el.orderValue, el.leadRate, el.prospectRate].forEach((input) =>
-    input.addEventListener("input", update)
-  );
+  // Default values: today → about 6 months later, and the numbers written
+  // in the HTML (value="…"), which the browser keeps as defaultValue.
+  function setDefaults() {
+    const today = new Date();
+    const sixMonths = new Date(today);
+    sixMonths.setMonth(sixMonths.getMonth() + 6);
+    sixMonths.setDate(sixMonths.getDate() - 4);
+    el.start.value = toISODate(today);
+    el.end.value = toISODate(sixMonths);
+    [el.revenue, el.orderValue, el.leadRate, el.prospectRate].forEach((input) => {
+      input.value = input.defaultValue;
+    });
+  }
+
+  inputs.forEach((input) => input.addEventListener("input", update));
+
+  const resetBtn = $("resetBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      setDefaults();
+      el.revenue.value = 0;    // money boxes start empty (0) after a reset
+      el.orderValue.value = 0;
+      clearChart(); // rebuild the tower so the bricks slide in again
+      update();
+      resetBtn.classList.remove("spin");
+      void resetBtn.offsetWidth; // restart the animation
+      resetBtn.classList.add("spin");
+    });
+  }
+
+  setDefaults();
 
   refresh = update; // language changes now re-draw the calculator
   update();

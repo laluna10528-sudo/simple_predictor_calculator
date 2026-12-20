@@ -76,11 +76,16 @@
         <span class="field-label" data-i18n="orderValue">Avg. Order Value</span>
         <span class="money">
           <span class="money-sign">$</span>
-          <input type="number" id="orderValue" class="brick-input" min="1" step="10" value="1000">
+          <input type="number" id="orderValue" class="brick-input" min="0" step="10" value="1000">
         </span>
       </label>
 
       <p class="error" id="error" role="alert" hidden></p>
+
+      <button type="button" id="resetBtn" class="reset-btn">
+        <span class="reset-icon" aria-hidden="true">↺</span>
+        <span data-i18n="reset">Reset</span>
+      </button>
     </section>
 
     <!-- ===== Chart (green baseplate) ===== -->
